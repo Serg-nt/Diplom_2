@@ -1,7 +1,6 @@
-import pytest
 import requests
 import allure
-from ..data.auth_data import BASE_URL
+from ..data.auth_data import BASE_URL, UNAUTHORIZED_MESSAGE
 
 @allure.feature("Получение заказов пользователя")
 class TestUserOrders:
@@ -25,4 +24,4 @@ class TestUserOrders:
 
         with allure.step("Проверяем ошибку"):
             assert response.status_code == 401
-            assert response.json()["message"] == "You should be authorised"
+            assert response.json()["message"] == UNAUTHORIZED_MESSAGE

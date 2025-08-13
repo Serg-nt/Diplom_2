@@ -1,7 +1,15 @@
 import pytest
 import requests
 import allure
-from ..data.auth_data import PASSWORD, NAME, BASE_URL, generate_random_email
+
+from ..helpers.email_helpers import generate_random_email
+from ..data.auth_data import (
+    PASSWORD,
+    NAME,
+    BASE_URL,
+    REQUIRED_FIELDS_MESSAGE,
+    USER_EXISTS_MESSAGE
+)
 
 @allure.feature("Регистрация пользователя")
 class TestUserCreation:
@@ -40,7 +48,7 @@ class TestUserCreation:
 
         with allure.step("Проверка ошибки"):
             assert response.status_code == 403
-            assert response.json()["message"] == "User already exists"
+            assert response.json()["message"] == USER_EXISTS_MESSAGE
 
     @allure.title("Регистрация без обязательного поля: {missing_field}")
     @pytest.mark.parametrize("missing_field", ["email", "password", "name"])
@@ -58,4 +66,4 @@ class TestUserCreation:
 
         with allure.step("Проверка ошибки"):
             assert response.status_code == 403
-            assert response.json()["message"] == "Email, password and name are required fields"
+            assert response.json()["message"] == REQUIRED_FIELDS_MESSAGE

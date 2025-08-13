@@ -1,7 +1,6 @@
-import pytest
 import requests
 import allure
-from ..data.auth_data import BASE_URL
+from ..data.auth_data import BASE_URL, INGREDIENTS_REQUIRED_MESSAGE
 
 @allure.feature("Создание заказов")
 class TestOrderCreation:
@@ -54,7 +53,7 @@ class TestOrderCreation:
 
         with allure.step("Проверяем ошибку"):
             assert response.status_code == 400
-            assert "Ingredient ids must be provided" in response.json()["message"]
+            assert INGREDIENTS_REQUIRED_MESSAGE in response.json()["message"]
 
     @allure.title("Попытка создания заказа с неверным хешем ингредиентов")
     def test_create_order_with_invalid_ingredients(self, auth_user):

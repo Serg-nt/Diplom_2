@@ -1,7 +1,13 @@
 import pytest
 import requests
 import allure
-from ..data.auth_data import PASSWORD, NAME, BASE_URL, generate_random_email
+from ..data.auth_data import (
+    PASSWORD,
+    NAME,
+    BASE_URL,
+    EMAIL_ALREADY_EXISTS_MESSAGE
+)
+from ..helpers.email_helpers import generate_random_email
 
 @allure.feature("Обновление данных пользователя")
 class TestUserUpdate:
@@ -74,4 +80,4 @@ class TestUserUpdate:
 
         with allure.step("Проверяем ошибку"):
             assert response.status_code == 403
-            assert "User with such email already exists" in response.json()["message"]
+            assert EMAIL_ALREADY_EXISTS_MESSAGE in response.json()["message"]

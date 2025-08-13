@@ -1,5 +1,3 @@
-import uuid
-
 
 BASE_EMAIL = "test_user_{}@test.com"
 PASSWORD = "pas123"
@@ -9,7 +7,10 @@ INVALID_PASSWORD = "invalid_password"
 
 BASE_URL = "https://stellarburgers.nomoreparties.site/api"
 
-
-def generate_random_email():
-    """Генерирует уникальный email для тестов"""
-    return f"test_user_{uuid.uuid4().hex[:8]}@test.com"
+# Сообщения об ошибках
+USER_EXISTS_MESSAGE = "User already exists"
+REQUIRED_FIELDS_MESSAGE = "Email, password and name are required fields"
+UNAUTHORIZED_MESSAGE = "You should be authorised"
+INVALID_CREDENTIALS_MESSAGE = "email or password are incorrect"
+INGREDIENTS_REQUIRED_MESSAGE = "Ingredient ids must be provided"
+EMAIL_ALREADY_EXISTS_MESSAGE = "User with such email already exists"

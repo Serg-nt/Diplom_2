@@ -1,7 +1,14 @@
-import pytest
 import requests
 import allure
-from ..data.auth_data import PASSWORD, NAME, BASE_URL, INVALID_EMAIL, INVALID_PASSWORD, generate_random_email
+from ..data.auth_data import (
+    PASSWORD,
+    NAME,
+    BASE_URL,
+    INVALID_EMAIL,
+    INVALID_PASSWORD,
+    INVALID_CREDENTIALS_MESSAGE
+)
+from ..helpers.email_helpers import generate_random_email
 
 @allure.feature("Авторизация пользователя")
 class TestUserLogin:
@@ -37,4 +44,4 @@ class TestUserLogin:
 
         with allure.step("Проверка ошибки"):
             assert response.status_code == 401
-            assert response.json()["message"] == "email or password are incorrect"
+            assert response.json()["message"] == INVALID_CREDENTIALS_MESSAGE
