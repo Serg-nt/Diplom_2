@@ -1,0 +1,10 @@
+# JetBrains IDE
+.idea/
+
+# Python cache
+__pycache__/
+data/__pycache__/
+tests/__pycache__/
+
+# Virtual environment
+venv/
